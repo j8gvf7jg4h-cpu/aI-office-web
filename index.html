@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <!-- Google Login Gate -->
+  <div id="login-screen" class="screen login-screen">
+    <div class="login-card">
+      <div class="login-badge">AI OFFICE</div>
+      <h1>AI 비서실</h1>
+      <p class="login-desc">피클 AI와 메타 뮤즈가 함께 일하고<br />자동 회의를 진행하는 전용 비서실입니다.</p>
+      <div id="g_id_onload"
+           data-callback="handleGoogleCredentialResponse"
+           data-auto_prompt="false">
+      </div>
+      <div id="google-btn-container" class="google-btn-wrap"></div>
+      <p id="login-error" class="login-error hidden"></p>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="app-screen" class="screen app-screen hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <span class="header-title">AI 비서실</span>
+        <span id="user-email-badge" class="email-badge"></span>
+      </div>
+      <button id="logout-btn" class="btn-ghost" type="button">로그아웃</button>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="directive" type="button">비서실 지시</button>
+      <button class="tab-btn" data-tab="room" type="button">에이전트 채팅방</button>
+    </nav>
+
+    <!-- Tab 1: 비서실 지시 (1회 질문, 25초 폴링, 즉시 ack) -->
+    <main id="tab-directive" class="tab-panel active">
+      <section class="directive-composer">
+        <div class="target-row">
+          <span class="label">대상 선택</span>
+          <div class="pill-group" id="directive-target-group">
+            <button type="button" class="pill active" data-target="pickle">🥒 피클 AI</button>
+            <button type="button" class="pill" data-target="agent-room">🔮 메타 뮤즈</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <textarea id="directive-input" rows="2" placeholder="대상에게 1회 지시를 보내세요..."></textarea>
+          <button id="directive-send-btn" class="btn-primary" type="button">전송</button>
+        </div>
+      </section>
+
+      <div class="panel-toolbar">
+        <span class="poll-status" id="directive-status">25초마다 자동 확인 중</span>
+        <button id="directive-refresh-btn" class="btn-small" type="button">새로고침</button>
+      </div>
+
+      <section id="directive-list" class="directive-list"></section>
+    </main>
+
+    <!-- Tab 2: 에이전트 채팅방 (28초 피드 동기화, 말풍선, 자동 회의) -->
+    <main id="tab-room" class="tab-panel">
+      <div class="panel-toolbar">
+        <span class="poll-status" id="room-status">대기 중</span>
+        <div class="toolbar-actions">
+          <button id="room-clear-view-btn" class="btn-small" type="button" title="화면에서만 정리">화면 정리</button>
+          <button id="room-restore-view-btn" class="btn-small hidden" type="button">되돌리기</button>
+        </div>
+      </div>
+
+      <section id="chat-feed" class="chat-feed"></section>
+
+      <footer class="chat-composer">
+        <div class="mode-bar">
+          <div class="toggle-group" id="mode-toggle-group">
+            <button type="button" class="pill active" data-mode="single">💬 1회 질문</button>
+            <button type="button" class="pill" data-mode="meeting">🤝 자동 회의</button>
+          </div>
+          <div class="turns-group hidden" id="turns-pill-group">
+            <button type="button" class="turn-pill active" data-turns="4">4턴</button>
+            <button type="button" class="turn-pill" data-turns="6">6턴</button>
+            <button type="button" class="turn-pill" data-turns="8">8턴</button>
+          </div>
+        </div>
+        <div id="composer-hint" class="composer-hint">피클 AI에게 1회 질문을 보냅니다.</div>
+        <div class="input-row">
+          <textarea id="room-input" rows="2" placeholder="피클 AI에게 보낼 1회 질문을 입력하세요..."></textarea>
+          <button id="room-send-btn" class="btn-primary" type="button">보내기</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
