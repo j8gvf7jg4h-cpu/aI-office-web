@@ -107,6 +107,6 @@ python3 -m http.server 8000
 
 1. Public 저장소 `j8gvf7jg4h-cpu/ai-office-web`에 푸시.
 2. Settings → Pages → Source: `Deploy from a branch` → `main` / `/ (root)`.
-3. 대시보드 주소: `https://j8gvf7jg4h-cpu.github.io/ai-office-web/`
+3. 대시보드 주소: `https://j8gvf7jg4h-cpu.github.io/aI-office-web/` (Settings → Pages 화면에 표시되는 주소가 기준; 오리진은 `https://j8gvf7jg4h-cpu.github.io`)
 4. 같은 오리진(`https://j8gvf7jg4h-cpu.github.io`)을 Google OAuth의 **승인된 JavaScript 원본**과
    Render 환경변수 `ALLOWED_ORIGINS`에 등록합니다.
